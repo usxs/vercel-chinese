@@ -1,0 +1,21 @@
+{
+  "name": "vercel-chinese",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Vercel 控制台中文翻译用户脚本（类似 github-chinese）",
+  "license": "GPL-3.0-or-later",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test",
+    "audit": "node scripts/audit.mjs",
+    "candidates": "node scripts/candidates.mjs",
+    "capture": "node tools/capture.mjs",
+    "capture:static": "node tools/collect-static.mjs",
+    "sanitize": "node tools/sanitize.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "jsdom": "^31.3.0"
+  }
+}

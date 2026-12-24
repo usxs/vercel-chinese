@@ -1,0 +1,13 @@
+# dependencies
+node_modules/
+
+# local captures contain account/team-specific data (emails, billing, tokens, identifiers)
+# run `npm run capture` / `npm run capture:static` locally to regenerate; never publish as-is
+capture/
+
+# generated from dict/ by scripts/build.mjs
+src/generated/
+
+# build caches / logs / OS noise
+*.log
+.DS_Store

@@ -1,0 +1,43 @@
+{
+  "description": "账户级页面（/account/*）：活动日志、域名、邀请、支持工单，以及账户设置侧栏。",
+  "static": {
+    "Back to Overview": "返回概览",
+    "Sort": "排序",
+    "Account-level domains are deprecated.": "账户级域名已弃用。",
+    "Domains are now managed on teams instead of personal accounts.": "域名现在由团队管理，不再由个人账户管理。",
+    "Manage team domains": "管理团队域名",
+    "Manage Team Domains": "管理团队域名",
+    "Manage your Vercel team invites.": "管理你的 Vercel 团队邀请。",
+    "No Personal Domains": "没有个人域名",
+    "Only domains owned by your personal account appear here.": "此处仅显示你个人账户拥有的域名。",
+    "Search for a domain…": "搜索域名…",
+    "Your Avatar": "你的头像",
+    "You": "你",
+    "Event": "事件",
+    "Event details": "事件详情",
+    "Copy ID of token used": "复制所用令牌的 ID",
+    "Token used": "使用的令牌",
+    "added email": "添加了邮箱",
+    "verified email": "验证了邮箱",
+    "created Team": "创建了团队",
+    "connected the": "连接了",
+    "linked a GitHub login connection (": "关联了 GitHub 登录连接（",
+    "linked a Google login connection (": "关联了 Google 登录连接（",
+    "created a new passkey with the name": "创建了新的通行密钥，名称为",
+    "updated the name of the passkey from": "将通行密钥的名称从",
+    "set username to": "将用户名设置为",
+    "enabled two-factor authentication in your account.": "在你的账户中启用了两步验证。",
+    "had a two-factor change fail (": "两步验证更改失败（",
+    "logged out of Vercel.": "已退出 Vercel 登录。",
+    "Scope": "作用域",
+    "Last active": "上次活跃",
+    "Create Token": "创建令牌",
+    "Each token acts with your account’s permissions within its scope.": "每个令牌在其作用域内以你账户的权限行事。"
+  },
+  "regexp": [
+    {
+      "pattern": "^Event details, (.+)$",
+      "replace": "事件详情，$1"
+    }
+  ]
+}
