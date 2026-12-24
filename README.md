@@ -22,13 +22,13 @@
 
 ## 安装
 
-### 从发布地址安装（仓库发布后）
+### 从发布地址安装
 
 1. 浏览器安装 Tampermonkey（或 Violentmonkey）。
 2. 打开 `https://raw.githubusercontent.com/usxs/vercel-chinese/main/dist/vercel-chinese.user.js`（或 jsDelivr 镜像 `https://cdn.jsdelivr.net/gh/usxs/vercel-chinese@main/dist/vercel-chinese.user.js`），确认安装。
 3. 打开 <https://vercel.com/dashboard>。
 
-> 注：`usxs/vercel-chinese` 远端仓库目前尚未创建（本地 git 仓库已提交）。发布与远程热更新说明见下文「远程发布」。
+> 仓库地址：<https://github.com/usxs/vercel-chinese>。远程热更新与自动更新说明见下文「远程发布」。
 
 ### 本地安装
 
@@ -155,7 +155,7 @@ vercel-chinese/
 
 ## 远程发布
 
-远程热更新依赖以下地址（当前为占位，仓库尚未创建）：
+远程热更新与脚本自动更新依赖以下地址：
 
 - 用户脚本更新：`https://raw.githubusercontent.com/usxs/vercel-chinese/main/dist/vercel-chinese.user.js`
 - 远端词库：`https://raw.githubusercontent.com/usxs/vercel-chinese/main/dist/locals.json`，备用 `https://cdn.jsdelivr.net/gh/usxs/vercel-chinese@main/dist/locals.json`

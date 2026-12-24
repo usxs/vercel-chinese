@@ -5,6 +5,14 @@
   "type": "module",
   "description": "Vercel 控制台中文翻译用户脚本（类似 github-chinese）",
   "license": "GPL-3.0-or-later",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/usxs/vercel-chinese.git"
+  },
+  "homepage": "https://github.com/usxs/vercel-chinese#readme",
+  "bugs": {
+    "url": "https://github.com/usxs/vercel-chinese/issues"
+  },
   "scripts": {
     "build": "node scripts/build.mjs",
     "test": "node --test",
