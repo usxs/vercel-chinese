@@ -1,45 +1,83 @@
-# vercel-chinese · Vercel 控制台中文
+<div align="center">
 
-把 [vercel.com](https://vercel.com) 控制台界面翻译成简体中文的用户脚本（Tampermonkey / Violentmonkey），思路类似 [github-chinese](https://github.com/maboloshi/github-chinese)：
+<h1>Vercel 控制台中文</h1>
 
-- **只译界面文案**：不碰用户内容、代码、日志、模型名、产品名；
-- **词库独立维护**：`dict/*.json` 为源，构建时内嵌一份，运行时还可从远端热更新；
-- **路由感知 + 动态翻译**：按 URL 选词库，SPA 软导航自动切换重扫，MutationObserver 增量补译。
+<p><strong>把 vercel.com 控制台变成简体中文</strong><br>
+路由分桶词库 · SPA 智能感知 · 远程词库热更新 · 不碰代码与日志</p>
 
-当前版本 **v0.1.0**：9 个词库、1689 条静态词条 + 33 条正则模板；已采集 86 个页面（团队 32 / 设置 23 / AI Gateway 15 / 账户 11 / New 2 / 公开项目 3），原始字符串覆盖率 **73.7%**（未覆盖的大多是刻意保留英文的产品名、模型名、用户名/团队名）。
+<p>
+<img alt="version" src="https://img.shields.io/badge/version-0.1.0-3b82f6?style=flat-square">
+<img alt="license" src="https://img.shields.io/badge/license-GPL--3.0--or--later-22c55e?style=flat-square">
+<img alt="coverage" src="https://img.shields.io/badge/%E8%A6%86%E7%9B%96%E7%8E%87-73.7%25-22c55e?style=flat-square">
+<img alt="dictionary" src="https://img.shields.io/badge/%E8%AF%8D%E6%9D%A1-1689%20%E9%9D%99%E6%80%81%20%2B%2033%20%E6%AD%A3%E5%88%99-8b5cf6?style=flat-square">
+</p>
+<p>
+<img alt="tests" src="https://img.shields.io/badge/tests-33%20passed-brightgreen?style=flat-square">
+<img alt="size" src="https://img.shields.io/badge/size-139.5%20KB%20(47%20KB%20gzip)-f97316?style=flat-square">
+<img alt="node" src="https://img.shields.io/badge/node-%3E%3D20-339933?style=flat-square&logo=nodedotjs&logoColor=white">
+<img alt="release" src="https://img.shields.io/github/v/release/usxs/vercel-chinese?style=flat-square&label=release">
+<img alt="stars" src="https://img.shields.io/github/stars/usxs/vercel-chinese?style=flat-square&label=stars">
+</p>
 
-## 特性
+<p>
+  <a href="https://raw.githubusercontent.com/usxs/vercel-chinese/main/dist/vercel-chinese.user.js">
+    <img alt="一键安装" src="https://img.shields.io/badge/%E2%AC%87%20%E4%B8%80%E9%94%AE%E5%AE%89%E8%A3%85-2ea44f?style=for-the-badge&logo=tampermonkey&logoColor=white">
+  </a>
+  <a href="https://cdn.jsdelivr.net/gh/usxs/vercel-chinese@main/dist/vercel-chinese.user.js">
+    <img alt="备用安装 · jsDelivr" src="https://img.shields.io/badge/%E5%A4%87%E7%94%A8%E5%AE%89%E8%A3%85-jsDelivr-f97316?style=for-the-badge&logo=jsdelivr&logoColor=white">
+  </a>
+  <a href="https://www.tampermonkey.net/">
+    <img alt="安装 Tampermonkey" src="https://img.shields.io/badge/%E5%AE%89%E8%A3%85-Tampermonkey-ef5350?style=for-the-badge&logo=tampermonkey&logoColor=white">
+  </a>
+  <a href="https://github.com/usxs/vercel-chinese/releases">
+    <img alt="Release" src="https://img.shields.io/badge/Release-v0.1.0-6366f1?style=for-the-badge&logo=github&logoColor=white">
+  </a>
+</p>
 
-- **路由分桶词库**：`common / account / ai-gateway / new / observability / project / settings / team / usage`，按 URL 规则加载对应词库（`src/routes.js`）。
-- **SPA 感知**：popstate / hashchange / 路由变化时重新解析 URL；bucket 变化才重建翻译器并全页重扫。
-- **动态 DOM**：MutationObserver 监听新增节点、文本变化、属性变化；React 重渲染覆盖后自动补译；自己的写入不会触发循环。
-- **忽略区域**：`SCRIPT/STYLE/CODE/PRE/KBD/TEXTAREA/SVG/...`、`[contenteditable]`、`.monaco-editor`、`.cm-editor`、`.xterm`、`[data-vercel-zh-ignore]`、`[translate="no"]` 等；日志正文与编辑器内容保持原样。
-- **翻译范围**：文本节点 + `placeholder / aria-label / title / alt / aria-description / aria-placeholder / aria-valuetext` 属性。
-- **暂停 / 恢复**：一键还原英文，状态持久化（刷新后保持）。
-- **远程词库热更新**：GitHub Raw + jsDelivr 双源（`GM_xmlhttpRequest`），校验通过且 `updatedAt` 更新才替换；本地缓存；每 6 小时自动检查一次；失败自动回退内置/缓存词库。
-- **未命中词条收集**：脚本菜单一键复制 Top 150 JSON，方便补词库。
-- **零运行时依赖**：esbuild 打成单文件 IIFE，约 140 KB（48 KB gzip）。
+<p>
+  <a href="#核心特性">核心特性</a> ·
+  <a href="#一键安装">一键安装</a> ·
+  <a href="#使用说明">使用说明</a> ·
+  <a href="#词库与覆盖率">词库与覆盖率</a> ·
+  <a href="#词库格式">词库格式</a> ·
+  <a href="#本地开发">本地开发</a> ·
+  <a href="#已知限制">已知限制</a>
+</p>
 
-## 安装
+</div>
 
-### 从发布地址安装
+> 思路来自 [maboloshi/github-chinese](https://github.com/maboloshi/github-chinese)。**只翻译界面文案**：不碰用户内容、代码、日志、模型名与产品名；词库为 vercel.com 实测采集后重新审校，独立维护、支持热更新。
 
-1. 浏览器安装 Tampermonkey（或 Violentmonkey）。
-2. 打开 `https://raw.githubusercontent.com/usxs/vercel-chinese/main/dist/vercel-chinese.user.js`（或 jsDelivr 镜像 `https://cdn.jsdelivr.net/gh/usxs/vercel-chinese@main/dist/vercel-chinese.user.js`），确认安装。
-3. 打开 <https://vercel.com/dashboard>。
+## 核心特性
 
-> 仓库地址：<https://github.com/usxs/vercel-chinese>。远程热更新与自动更新说明见下文「远程发布」。
+| 特性 | 说明 |
+| --- | --- |
+| **路由分桶词库** | 9 个词库桶（`common / account / ai-gateway / new / observability / project / settings / team / usage`），按 URL 规则只加载当前页面需要的词库 |
+| **SPA 智能感知** | 监听 `popstate / hashchange / urlchange`，路由切桶时自动重建翻译器并重扫；同桶内导航不重复扫描 |
+| **动态 DOM 增量翻译** | `MutationObserver` 监听新增节点、文本与属性变化，React 重渲染覆盖后自动补译，自身写入不触发循环 |
+| **谨慎的忽略区域** | `code / pre / kbd / textarea / svg`、`contenteditable`、Monaco / CodeMirror / xterm、日志正文等一律保持原样 |
+| **文本 + 属性** | 翻译文本节点以及 `placeholder / aria-label / title / alt / aria-description / aria-placeholder / aria-valuetext` |
+| **一键暂停 / 恢复** | 脚本菜单即可还原英文或重新翻译，暂停状态刷新后保持 |
+| **远程词库热更新** | GitHub Raw + jsDelivr 双源（`GM_xmlhttpRequest`），校验通过且 `updatedAt` 更新才替换；每 6 小时自动检查，失败回退内置/缓存词库 |
+| **未命中词条收集** | 自动记录漏翻的界面文案，脚本菜单一键复制 Top 150 JSON，反哺词库 |
+| **零运行时依赖** | esbuild 打成单文件 IIFE，约 140 KB（48 KB gzip），无遥测、无第三方请求 |
 
-### 本地安装
+## 一键安装
 
-```bash
-npm install
-npm run build
-```
+1. 安装脚本管理器：[Tampermonkey](https://www.tampermonkey.net/)（Chrome / Edge / Firefox / Safari）或 [Violentmonkey](https://violentmonkey.github.io/)。
+2. 点击下面的 **一键安装** 按钮。Tampermonkey 会自动打开安装确认页，点「安装」即可。
+3. 打开 <https://vercel.com/>（登录后进入控制台），界面自动变为中文。
 
-在 Tampermonkey 中新建脚本，粘贴 `dist/vercel-chinese.user.js` 的全部内容并保存即可。
+| 方式 | 地址 | 适用场景 |
+| --- | --- | --- |
+| **标准安装（推荐）** | [raw.githubusercontent.com/…/dist/vercel-chinese.user.js](https://raw.githubusercontent.com/usxs/vercel-chinese/main/dist/vercel-chinese.user.js) | 跟随 `main` 最新构建，支持脚本自动更新（`@updateURL`） |
+| **jsDelivr 镜像** | [cdn.jsdelivr.net/…/dist/vercel-chinese.user.js](https://cdn.jsdelivr.net/gh/usxs/vercel-chinese@main/dist/vercel-chinese.user.js) | GitHub Raw 访问不畅时 |
+| **Release 稳定版** | [releases/latest/download/vercel-chinese.user.js](https://github.com/usxs/vercel-chinese/releases/latest/download/vercel-chinese.user.js) | 固定版本产物，随 Release 更新 |
+| **手动安装** | 本地 `dist/vercel-chinese.user.js` | 见 [本地开发](#本地开发)；构建后在 Tampermonkey 新建脚本并整段粘贴 |
 
-## 使用
+> 安装后在脚本菜单点「检查词库更新」可立即拉取远端最新词库；之后每 6 小时自动检查一次。**更新词库不需要重装脚本。**
+
+## 使用说明
 
 脚本菜单（Tampermonkey 图标 → 本脚本）：
 
@@ -54,17 +92,37 @@ npm run build
 控制台调试 API `window.__VERCEL_ZH__`：
 
 ```js
-__VERCEL_ZH__.getStats();          // 翻译统计
-__VERCEL_ZH__.getMissed(20);       // 未命中词条 [{ en, n }]
+__VERCEL_ZH__.getStats();               // 当前页面翻译统计
+__VERCEL_ZH__.getMissed(20);            // 未命中词条 [{ en, n }]
 __VERCEL_ZH__.translate('Deployments'); // "部署"（走当前页词库；未命中返回 null）
 __VERCEL_ZH__.pause(); __VERCEL_ZH__.resume();
 __VERCEL_ZH__.checkDictionaryUpdate({ manual: true }); // Promise
-__VERCEL_ZH__.dictInfo();
+__VERCEL_ZH__.dictInfo();               // 版本、更新时间、来源
 ```
 
-### 词库格式（供第三方工具复用）
+## 词库与覆盖率
 
-翻译规则全部在运行时的 `dist/locals.json` 里，任何能读取 JSON 的工具都可以复用：
+当前词库 **v0.1.0**：**1689** 条静态词条 + **33** 条正则模板，来自 **86** 个页面的真实采集（登录态 83 页 + 公开项目页 3 页），原始字符串覆盖率 **73.7%**（10350 / 14039）——未覆盖项大多是刻意保留英文的产品名（AI Gateway、Flags、CDN、Drives…）、模型名以及用户名/团队名。
+
+| 词库桶 | 静态 | 正则 | 覆盖页面 |
+| --- | ---: | ---: | --- |
+| `common` | 442 | 19 | 所有登录后页面：全局导航、操作、状态、时间格式等 |
+| `team` | 159 | 1 | 团队级页面：项目列表 / 部署 / 日志 / 支持 / 域名 / 集成 / Agent 等 |
+| `settings` | 465 | — | 团队设置：成员、安全、账单、Git、集成、环境变量、合规等 |
+| `usage` | 166 | 1 | 团队用量：指标名、计费说明、用量卡片 |
+| `ai-gateway` | 287 | 10 | AI Gateway：模型列表、路由、预算、日志、排行榜、BYOK 等 |
+| `observability` | 34 | — | 可观测性：查询构建器、自定义指标、Notebooks |
+| `account` | 32 | 1 | 账户中心：概览、活动、域名、邀请、支持、账单、令牌等 |
+| `new` | 70 | 1 | 新建项目向导与 New Agent |
+| `project` | 34 | — | 公开项目页：Overview / Domains / Usage |
+| **合计** | **1689** | **33** | 86 个已采集页面 · 覆盖率 **73.7%** |
+
+- 采集数据含登录态隐私，不提交到仓库；覆盖率可在本地用 `npm run audit` 复现。
+- 项目级私有路由（deployments / logs / analytics / settings 等）待有可访问项目后再采集补充。
+
+## 词库格式
+
+翻译规则全部在运行时的 [`dist/locals.json`](./dist/locals.json) 里，任何能读取 JSON 的工具都可以复用：
 
 ```jsonc
 {
@@ -83,10 +141,10 @@ __VERCEL_ZH__.dictInfo();
 }
 ```
 
-- 路由到词库桶的映射在 `src/routes.js`（`resolveBuckets(pathname)`）；静态表未命中时按桶顺序逐条尝试正则，首条匹配生效。
+- 路由到词库桶的映射在 [`src/routes.js`](./src/routes.js)（`resolveBuckets(pathname)`）；静态表未命中时按桶顺序逐条尝试正则，首条匹配生效。
 - 匹配前去掉零宽字符并把连续空白折叠为单个空格；结果保留原文本首尾空白；不含拉丁字母的文本、超长文本（>400 字符）直接跳过；候选超过 300 字符时不走正则。
 - 忽略区域：`SCRIPT / STYLE / CODE / PRE / KBD / TEXTAREA / SVG` 等标签，`contenteditable`、`.monaco-editor`、`.cm-editor`、`.xterm`、`[data-vercel-zh-ignore]`、`[translate="no"]` 等子树；只翻译文本节点与 `placeholder / aria-label / title / alt / aria-description / aria-placeholder / aria-valuetext` 属性。
-- 词条校验规则见 `CONTRIBUTING.md`；`dist/locals.json` 同时被内嵌进 `dist/vercel-chinese.user.js` 并用于远程热更新。
+- 词条校验规则见 [`CONTRIBUTING.md`](./CONTRIBUTING.md)；`dist/locals.json` 同时被内嵌进 `dist/vercel-chinese.user.js` 并用于远程热更新。
 
 ## 本地开发
 
@@ -97,11 +155,20 @@ npm install
 npm run build          # dict/*.json -> dist/locals.json + dist/vercel-chinese.user.js + src/generated/bundled-dict.js
 npm test               # node --test：路由 7 + 核心 9 + 引擎 10 + 词库 7 = 33 个用例
 npm run audit          # 基于 capture/pages/*.json 计算覆盖率与未命中候选
-node scripts/audit.mjs --page=team-usage         # 单页未命中明细
-node scripts/candidates.mjs --bucket=team --limit=40  # 编写词库时的候选词清单
 ```
 
-### 目录结构
+| 命令 | 作用 |
+| --- | --- |
+| `npm run build` | 校验词库 → 合并 `locals.json` → 生成内嵌词库 → esbuild 打包用户脚本 |
+| `npm test` | 33 个单测：路由分桶、翻译核心、DOM 引擎、词库校验与构建 |
+| `npm run audit` | 页面覆盖率总览；`node scripts/audit.mjs --page=team-usage` 看单页明细，`--json` 输出完整 JSON |
+| `npm run candidates -- --bucket=team --limit=40` | 编写词库时的未命中候选词清单 |
+| `npm run capture -- --groups=team,settings --force` | 登录态 Chrome 抓取控制台页面字符串 |
+| `npm run capture:static -- <url> --slug=...` | 免登录抓取公开页面（jsdom） |
+| `npm run sanitize` | 批量脱敏 `capture/` 中的邮箱、tokenId 与长随机串 |
+
+<details>
+<summary><b>目录结构</b></summary>
 
 ```
 vercel-chinese/
@@ -140,27 +207,35 @@ vercel-chinese/
 └── capture/               # 本地采集数据（.gitignore，含隐私，不提交）
 ```
 
-### 采集与覆盖率审计
+</details>
 
-- **为什么不提交 `capture/`**：其中包含登录后页面文本，带有账号/团队隐私（邮箱、账单、令牌 ID、成员等）。`capture/` 已加入 `.gitignore`。
+## 采集与审计
+
+- **为什么不提交 `capture/`**：其中包含登录后页面文本，带有账号/团队隐私（邮箱、账单、令牌 ID、成员等），已加入 `.gitignore`。
 - **脱敏**：`capture.mjs` 写盘前自动调用 `tools/sanitize.mjs`（邮箱 → `[email]`，`tokenId=...` / 长随机串 / Bearer → `[redacted]`）；`npm run sanitize` 可批量清理已有文件。
 - **登录态抓取**：
   1. Chrome 打开并登录 vercel.com，菜单 查看 → 开发者 → 允许 Apple 事件中的 JavaScript；
-  2. `node tools/capture.mjs --groups=team,settings --force`（或 `--only=team-overview`）；默认抓 `tools/pages.mjs` 中 83 个页面，约 8–13 秒/页；
+  2. `npm run capture -- --groups=team,settings --force`（或 `--only=team-overview`）；默认抓 `tools/pages.mjs` 中 83 个页面，约 8–13 秒/页；
   3. 输出 `capture/pages/<slug>.json`，失败写入 `capture/errors.log`。
-- **公开页面静态抓取（免登录）**：
-  `node tools/collect-static.mjs https://vercel.com/vercel/next.js --slug=project-overview`
-  （公开项目只有 overview / domains / usage 三个路由可访问，对应 `project-overview`、`project-domains`、`project-usage`。）
-- **覆盖率审计**：`npm run audit` 输出总体/分桶/低覆盖页面与未命中 Top 候选；`--page=<slug>` 看单页明细；`--json` 输出完整 JSON。
+- **公开页面静态抓取**：`npm run capture:static -- https://vercel.com/vercel/next.js --slug=project-overview`（公开项目只有 overview / domains / usage 三个路由可访问）。
+- **覆盖率审计**：`npm run audit` 输出总体/分桶/低覆盖页面与未命中 Top 候选。
 
-## 远程发布
+## 远程更新与发布
 
-远程热更新与脚本自动更新依赖以下地址：
+- **脚本本体自动更新**：用户脚本头部的 `@updateURL` / `@downloadURL` 指向 `main` 分支的 `dist/vercel-chinese.user.js`，Tampermonkey 会按 `@version` 检查更新。
+- **词库热更新**：[`src/userscript.js`](./src/userscript.js) 的 `REMOTE_URLS` 优先 GitHub Raw，失败回退 jsDelivr；拉取后经校验且 `updatedAt` 更新才替换并写入 GM 缓存。
+- **地址配置位置**：`src/userscript.js` 的 `REMOTE_URLS` 与 `scripts/build.mjs` 的 `USERSCRIPT_META`；若仓库账户/名称变化，改这两处后重新 `npm run build` 即可。
 
-- 用户脚本更新：`https://raw.githubusercontent.com/usxs/vercel-chinese/main/dist/vercel-chinese.user.js`
-- 远端词库：`https://raw.githubusercontent.com/usxs/vercel-chinese/main/dist/locals.json`，备用 `https://cdn.jsdelivr.net/gh/usxs/vercel-chinese@main/dist/locals.json`
+发布新版本：
 
-位置：`src/userscript.js` 的 `REMOTE_URLS` 与 `scripts/build.mjs` 的 `USERSCRIPT_META`。若仓库账户/名称不同，改这两处后重新 `npm run build` 即可。发布步骤：创建 GitHub 仓库 → 推送本仓库（含 `dist/`）→ 等待 raw/jsDelivr 可访问。
+```bash
+# 修改 dict/*.json 后
+npm run build && npm test
+git add -A && git commit -m "chore: update dictionary" && git push
+
+# 需要固定版本产物时（可选）
+gh release create vX.Y.Z dist/vercel-chinese.user.js dist/locals.json -t "vX.Y.Z"
+```
 
 ## 已知限制
 
@@ -174,8 +249,22 @@ vercel-chinese/
 
 - 脚本只读取页面 DOM；除拉取远端词库 JSON（GitHub Raw / jsDelivr）外不发起任何网络请求，无遥测。
 - 缓存：`paused`、`dictCache`、`lastCheckAt` 存于 GM 存储；无 GM 环境退回 `localStorage` 的 `vercel-zh:*` 键。
-- 遥测/隐私无关的采集数据仅保存在本地 `capture/`，不随仓库分发。
+- 采集数据仅保存在本地 `capture/`，不随仓库分发。
 
-## 许可证
+## 许可证与致谢
 
-[GPL-3.0-or-later](./LICENSE)。设计灵感来自 [maboloshi/github-chinese](https://github.com/maboloshi/github-chinese)（GPL-3.0，页面分桶、忽略选择器、词库组织方式）；本项目词库来自 2026-12-24 对 vercel.com 的重新采集与审校，并参考了该项目的部分术语。
+[GPL-3.0-or-later](./LICENSE)。
+
+- 设计灵感：[maboloshi/github-chinese](https://github.com/maboloshi/github-chinese)（GPL-3.0，页面分桶、忽略选择器、词库组织方式）。
+- 词库来源：2026-12-24 对 vercel.com 的重新采集与审校，并参考了上述项目的部分术语。
+- 问题反馈 / 功能建议：[GitHub Issues](https://github.com/usxs/vercel-chinese/issues)。
+
+## English
+
+**vercel-chinese** is a Tampermonkey / Violentmonkey userscript that translates the [Vercel dashboard](https://vercel.com/) into Simplified Chinese. It ships 9 route-aware dictionary buckets (1,689 static entries + 33 regex rules), re-scans on SPA navigation, keeps code / logs / model names / product names untouched, and supports hot-updatable dictionaries plus one-click pause/resume.
+
+- **One-click install**: [vercel-chinese.user.js](https://raw.githubusercontent.com/usxs/vercel-chinese/main/dist/vercel-chinese.user.js)
+- **Dictionary JSON**: [dist/locals.json](https://raw.githubusercontent.com/usxs/vercel-chinese/main/dist/locals.json) (schema v1, reusable by other tools)
+- **Build & test**: `npm install && npm run build && npm test`
+
+<div align="center"><sub>如果这个项目帮到了你，欢迎点个 Star ⭐</sub></div>
