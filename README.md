@@ -15,7 +15,7 @@
 <img alt="tests" src="https://img.shields.io/badge/tests-33%20passed-brightgreen?style=flat-square">
 <img alt="size" src="https://img.shields.io/badge/size-139.5%20KB%20(47%20KB%20gzip)-f97316?style=flat-square">
 <img alt="node" src="https://img.shields.io/badge/node-%3E%3D20-339933?style=flat-square&logo=nodedotjs&logoColor=white">
-<img alt="release" src="https://img.shields.io/github/v/release/usxs/vercel-chinese?style=flat-square&label=release">
+<img alt="release" src="https://img.shields.io/github/v/release/usxs/vercel-chinese?style=flat-square&label=release&cb=v010">
 <img alt="stars" src="https://img.shields.io/github/stars/usxs/vercel-chinese?style=flat-square&label=stars">
 </p>
 
